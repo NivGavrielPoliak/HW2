@@ -232,8 +232,31 @@ public class BigramModel {
      * @post: if sentence is probable, according to the model, $ret = true, else, $ret = false
      */
     public boolean isLegalSentence(String sentence) { // Question 5
-        // TODO: implement
-        return false;
+
+        if (sentence.isEmpty())
+        {
+            return true;
+        }
+
+        String[] words = sentence.split(" ");
+        int prevIndex = findIndex(mVocabulary, words[0]);
+
+        if (prevIndex == ELEMENT_NOT_FOUND) //first word is not in vocabulary
+        {
+            return false;
+        }
+
+        for (int i = 1; i < words.length; i++) // check if theres a combo that is not in the bigram counts
+        {
+            int currIndex = findIndex(mVocabulary, words[i]);
+            if ((currIndex == ELEMENT_NOT_FOUND) || (mBigramCounts[prevIndex][currIndex] == 0))
+            {
+                return false;
+            }
+            prevIndex = currIndex;
+        }
+
+        return true;
     }
 
     ///////////////////////////////////////////////////////////////////////////
